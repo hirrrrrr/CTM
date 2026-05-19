@@ -1,0 +1,578 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="CTM — Capture Your Moment. Photobooth digital modern dengan desain aesthetic, frame cantik, dan stiker lucu. Abadikan momenmu sekarang!" />
+  <title>CTM — Capture Your Moment 📸</title>
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;500;600;700;800;900&family=Pacifico&family=Quicksand:wght@400;500;600;700&display=swap" rel="stylesheet" />
+
+  <!-- Stylesheets -->
+  <link rel="stylesheet" href="css/style.css" />
+  <link rel="stylesheet" href="css/components.css" />
+  <link rel="stylesheet" href="css/pages.css" />
+</head>
+<body>
+
+  <!-- ========== TOAST NOTIFICATION ========== -->
+  <div id="toast-container" aria-live="polite"></div>
+
+  <!-- ========== LOADING OVERLAY ========== -->
+  <div id="loading-overlay" class="loading-overlay hidden">
+    <div class="loading-spinner">
+      <div class="spinner-ring"></div>
+      <p class="loading-text">Memuat...</p>
+    </div>
+  </div>
+
+  <!-- ========== APP WRAPPER ========== -->
+  <div id="app" class="app-wrapper">
+
+    <!-- ============================================================ -->
+    <!-- PAGE 1: HOME PAGE                                            -->
+    <!-- ============================================================ -->
+    <section id="page-home" class="page page-home active" aria-label="Halaman Utama">
+
+      <!-- Floating decorations -->
+      <div class="floating-deco" aria-hidden="true">
+        <span class="deco deco-star deco-1">✦</span>
+        <span class="deco deco-heart deco-2">♡</span>
+        <span class="deco deco-star deco-3">✧</span>
+        <span class="deco deco-sparkle deco-4">✨</span>
+        <span class="deco deco-heart deco-5">♡</span>
+        <span class="deco deco-circle deco-6"></span>
+        <span class="deco deco-circle deco-7"></span>
+        <span class="deco deco-star deco-8">✦</span>
+        <span class="deco deco-flower deco-9">🌸</span>
+        <span class="deco deco-flower deco-10">🌷</span>
+      </div>
+
+      <!-- Animated background blobs -->
+      <div class="bg-blobs" aria-hidden="true">
+        <div class="blob blob-1"></div>
+        <div class="blob blob-2"></div>
+        <div class="blob blob-3"></div>
+      </div>
+
+      <!-- Hero content -->
+      <div class="home-content">
+        <div class="home-logo-wrap">
+          <div class="logo-icon" aria-hidden="true">
+            <svg width="72" height="72" viewBox="0 0 72 72" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <rect width="72" height="72" rx="24" fill="url(#grad-logo)"/>
+              <defs>
+                <linearGradient id="grad-logo" x1="0" y1="0" x2="72" y2="72">
+                  <stop offset="0%" stop-color="#FF85B3"/>
+                  <stop offset="100%" stop-color="#B77FE8"/>
+                </linearGradient>
+              </defs>
+              <path d="M36 18C28.268 18 22 24.268 22 32V44C22 47.314 24.686 50 28 50H44C47.314 50 50 47.314 50 44V32C50 24.268 43.732 18 36 18ZM36 44C32.686 44 30 41.314 30 38C30 34.686 32.686 32 36 32C39.314 32 42 34.686 42 38C42 41.314 39.314 44 36 44Z" fill="white" opacity="0.9"/>
+              <circle cx="36" cy="38" r="4" fill="white"/>
+              <rect x="26" y="22" width="20" height="4" rx="2" fill="white" opacity="0.6"/>
+              <circle cx="46" cy="24" r="2" fill="#FFE4F0"/>
+            </svg>
+          </div>
+          <h1 class="logo-text">CTM</h1>
+        </div>
+
+        <p class="home-tagline">Capture Your Moment</p>
+        <p class="home-subtitle">Photobooth digital aesthetic untuk momen terbaikmu ✨</p>
+
+        <div class="home-features" aria-label="Fitur utama">
+          <span class="feature-badge">📸 Foto Real-time</span>
+          <span class="feature-badge">🎀 Frame Aesthetic</span>
+          <span class="feature-badge">✨ Stiker Lucu</span>
+        </div>
+
+        <button id="btn-start" class="btn btn-primary btn-hero" onclick="App.go('paket')">
+          <span class="btn-icon">🌸</span>
+          Mulai Sesi
+          <span class="btn-arrow">→</span>
+        </button>
+
+        <p class="home-note">Gratis tanpa perlu daftar akun!</p>
+      </div>
+
+      <!-- Bottom wave -->
+      <div class="home-wave" aria-hidden="true">
+        <svg viewBox="0 0 1440 120" fill="none" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="none">
+          <path d="M0,60 C360,120 1080,0 1440,60 L1440,120 L0,120 Z" fill="rgba(255,255,255,0.15)"/>
+        </svg>
+      </div>
+    </section>
+
+    <!-- ============================================================ -->
+    <!-- PAGE 2: MENU PAKET                                           -->
+    <!-- ============================================================ -->
+    <section id="page-paket" class="page page-paket" aria-label="Pilih Paket">
+
+      <div class="page-header">
+        <button class="btn-back" onclick="App.go('home')" aria-label="Kembali ke Home">
+          <span>←</span>
+        </button>
+        <div class="page-header-text">
+          <h2 class="page-title">Pilih Paket</h2>
+          <p class="page-subtitle">Sesuaikan dengan kebutuhanmu 💖</p>
+        </div>
+      </div>
+
+      <div class="paket-grid" id="paket-grid">
+
+        <!-- Paket Gratis -->
+        <div class="paket-card" id="card-gratis" data-package="gratis">
+          <div class="paket-badge-wrap">
+            <span class="paket-badge badge-free">GRATIS</span>
+          </div>
+          <div class="paket-icon">🎀</div>
+          <h3 class="paket-name">Free</h3>
+          <div class="paket-price">
+            <span class="price-currency">Rp</span>
+            <span class="price-amount">0</span>
+          </div>
+          <ul class="paket-features">
+            <li><span class="feat-icon">📸</span> Maksimal <strong>5 foto</strong></li>
+            <li><span class="feat-icon">🖼️</span> Pilih <strong>3 foto</strong> terbaik</li>
+            <li><span class="feat-icon">⬇️</span> Download <strong>3 foto</strong></li>
+            <li><span class="feat-icon">🎨</span> Frame & edit <strong>terbatas</strong></li>
+            <li class="feat-disabled"><span class="feat-icon">✗</span> Semua frame premium</li>
+            <li class="feat-disabled"><span class="feat-icon">✗</span> Download semua foto</li>
+          </ul>
+          <button class="btn btn-outline btn-paket" onclick="Session.selectPackage('gratis')" id="btn-pilih-gratis">
+            Pilih Gratis
+          </button>
+        </div>
+
+        <!-- Paket Rp2.000 -->
+        <div class="paket-card" id="card-basic" data-package="basic">
+          <div class="paket-badge-wrap">
+            <span class="paket-badge badge-basic">BASIC</span>
+          </div>
+          <div class="paket-icon">💗</div>
+          <h3 class="paket-name">Basic</h3>
+          <div class="paket-price">
+            <span class="price-currency">Rp</span>
+            <span class="price-amount">2.000</span>
+          </div>
+          <ul class="paket-features">
+            <li><span class="feat-icon">📸</span> Ambil <strong>5 foto</strong></li>
+            <li><span class="feat-icon">🖼️</span> Pilih <strong>3 foto</strong> terbaik</li>
+            <li><span class="feat-icon">⬇️</span> Download <strong>semua foto</strong></li>
+            <li><span class="feat-icon">🎨</span> <strong>Semua</strong> frame & edit</li>
+            <li><span class="feat-icon">✓</span> Semua stiker</li>
+            <li class="feat-disabled"><span class="feat-icon">✗</span> Foto lebih banyak</li>
+          </ul>
+          <button class="btn btn-outline btn-paket" onclick="Session.selectPackage('basic')" id="btn-pilih-basic">
+            Pilih Paket
+          </button>
+        </div>
+
+        <!-- Paket Rp5.000 — RECOMMENDED -->
+        <div class="paket-card paket-card--recommended" id="card-standard" data-package="standard">
+          <div class="paket-badge-wrap">
+            <span class="paket-badge badge-recommended">⭐ TERPOPULER</span>
+          </div>
+          <div class="paket-icon">💜</div>
+          <h3 class="paket-name">Standard</h3>
+          <div class="paket-price">
+            <span class="price-currency">Rp</span>
+            <span class="price-amount">5.000</span>
+          </div>
+          <ul class="paket-features">
+            <li><span class="feat-icon">📸</span> Ambil <strong>10 foto</strong></li>
+            <li><span class="feat-icon">🖼️</span> Pilih <strong>5 foto</strong> terbaik</li>
+            <li><span class="feat-icon">⬇️</span> Download <strong>semua foto</strong></li>
+            <li><span class="feat-icon">🎨</span> <strong>Semua</strong> frame & edit</li>
+            <li><span class="feat-icon">✓</span> Semua stiker</li>
+            <li><span class="feat-icon">✓</span> Mode otomatis timer</li>
+          </ul>
+          <button class="btn btn-primary btn-paket" onclick="Session.selectPackage('standard')" id="btn-pilih-standard">
+            Pilih Paket
+          </button>
+        </div>
+
+        <!-- Paket Rp8.000 -->
+        <div class="paket-card" id="card-premium" data-package="premium">
+          <div class="paket-badge-wrap">
+            <span class="paket-badge badge-premium">✨ PREMIUM</span>
+          </div>
+          <div class="paket-icon">👑</div>
+          <h3 class="paket-name">Premium</h3>
+          <div class="paket-price">
+            <span class="price-currency">Rp</span>
+            <span class="price-amount">8.000</span>
+          </div>
+          <ul class="paket-features">
+            <li><span class="feat-icon">📸</span> Ambil <strong>20 foto</strong></li>
+            <li><span class="feat-icon">🖼️</span> Pilih <strong>15 foto</strong> terbaik</li>
+            <li><span class="feat-icon">⬇️</span> Download <strong>semua foto</strong></li>
+            <li><span class="feat-icon">🎨</span> <strong>Semua</strong> frame & edit</li>
+            <li><span class="feat-icon">✓</span> Semua stiker eksklusif</li>
+            <li><span class="feat-icon">✓</span> Prioritas resolusi tinggi</li>
+          </ul>
+          <button class="btn btn-outline btn-paket btn-gold" onclick="Session.selectPackage('premium')" id="btn-pilih-premium">
+            Pilih Paket
+          </button>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- ============================================================ -->
+    <!-- PAGE 3: KAMERA SETUP                                         -->
+    <!-- ============================================================ -->
+    <section id="page-kamera" class="page page-kamera" aria-label="Setup Kamera">
+
+      <div class="page-header">
+        <button class="btn-back" onclick="App.go('paket')" aria-label="Kembali ke Paket">
+          <span>←</span>
+        </button>
+        <div class="page-header-text">
+          <h2 class="page-title">Siapkan Kamera</h2>
+          <p class="page-subtitle" id="kamera-paket-info">Paket: -</p>
+        </div>
+      </div>
+
+      <div class="kamera-layout">
+
+        <!-- Camera preview -->
+        <div class="kamera-preview-wrap">
+          <div class="kamera-frame-deco" aria-hidden="true"></div>
+          <video id="camera-setup-video" class="camera-video" autoplay playsinline muted></video>
+          <div class="camera-overlay-deco" aria-hidden="true">
+            <div class="corner corner-tl"></div>
+            <div class="corner corner-tr"></div>
+            <div class="corner corner-bl"></div>
+            <div class="corner corner-br"></div>
+          </div>
+          <div id="camera-placeholder" class="camera-placeholder">
+            <div class="camera-placeholder-icon">📷</div>
+            <p>Kamera akan aktif di sini</p>
+            <p class="camera-placeholder-note">Izinkan akses kamera saat diminta</p>
+          </div>
+        </div>
+
+        <!-- Settings panel -->
+        <div class="kamera-settings">
+          <div class="settings-card">
+            <h3 class="settings-title">⚙️ Pengaturan</h3>
+
+            <!-- Camera source -->
+            <div class="setting-group">
+              <label class="setting-label">📹 Kamera</label>
+              <div class="toggle-camera-wrap">
+                <button class="btn-cam-toggle active" id="btn-cam-front" onclick="Camera.switchCamera('user')">
+                  🤳 Depan
+                </button>
+                <button class="btn-cam-toggle" id="btn-cam-back" onclick="Camera.switchCamera('environment')">
+                  📷 Belakang
+                </button>
+              </div>
+            </div>
+
+            <!-- Mode selection -->
+            <div class="setting-group">
+              <label class="setting-label">🎮 Mode Foto</label>
+              <div class="mode-toggle">
+                <button class="mode-btn active" id="mode-btn-manual" onclick="UI.setMode('manual')">
+                  <span class="mode-icon">✋</span>
+                  <span class="mode-label">Manual</span>
+                  <span class="mode-desc">Foto kapan saja</span>
+                </button>
+                <button class="mode-btn" id="mode-btn-auto" onclick="UI.setMode('auto')">
+                  <span class="mode-icon">⏱️</span>
+                  <span class="mode-label">Otomatis</span>
+                  <span class="mode-desc">Timer 5 detik</span>
+                </button>
+              </div>
+            </div>
+
+            <!-- Package summary -->
+            <div class="setting-group">
+              <label class="setting-label">📦 Paket Kamu</label>
+              <div class="package-summary" id="package-summary-kamera">
+                <div class="pkg-row"><span>Total foto:</span><strong id="pkg-total-photos">-</strong></div>
+                <div class="pkg-row"><span>Bisa pilih:</span><strong id="pkg-select-photos">-</strong></div>
+                <div class="pkg-row"><span>Frame:</span><strong id="pkg-frames">-</strong></div>
+              </div>
+            </div>
+
+            <button id="btn-mulai-foto" class="btn btn-primary btn-block" onclick="Camera.startSession()">
+              <span>📸</span> Mulai Foto!
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================================================ -->
+    <!-- PAGE 4: PENGAMBILAN FOTO                                     -->
+    <!-- ============================================================ -->
+    <section id="page-foto" class="page page-foto" aria-label="Pengambilan Foto">
+
+      <div class="foto-header">
+        <button class="btn-back btn-back-sm" onclick="Camera.stopAndBack()" aria-label="Kembali">
+          <span>←</span>
+        </button>
+        <div class="foto-progress">
+          <span id="foto-count-label" class="foto-count-label">Foto 0 / 5</span>
+          <div class="progress-dots" id="progress-dots"></div>
+        </div>
+        <button class="btn-selesai-foto" id="btn-selesai-foto" onclick="Camera.finishCapture()" disabled>
+          Selesai <span>→</span>
+        </button>
+      </div>
+
+      <div class="foto-layout" id="foto-layout">
+
+        <!-- Camera area -->
+        <div class="foto-camera-wrap">
+          <div class="foto-camera-container">
+            <video id="camera-foto-video" class="camera-video camera-video-foto" autoplay playsinline muted></video>
+
+            <!-- Countdown overlay -->
+            <div id="countdown-overlay" class="countdown-overlay hidden" aria-live="polite">
+              <div class="countdown-ring">
+                <svg class="countdown-svg" viewBox="0 0 120 120">
+                  <circle class="countdown-track" cx="60" cy="60" r="50"/>
+                  <circle class="countdown-progress" id="countdown-circle" cx="60" cy="60" r="50"/>
+                </svg>
+                <span id="countdown-number" class="countdown-number">5</span>
+              </div>
+              <p class="countdown-text" id="countdown-text">Bersiap...</p>
+            </div>
+
+            <!-- Flash effect -->
+            <div id="flash-effect" class="flash-effect hidden"></div>
+
+            <!-- Review overlay -->
+            <div id="review-overlay" class="review-overlay hidden">
+              <img id="review-img" class="review-img" alt="Hasil foto" />
+              <div class="review-actions">
+                <button class="btn btn-outline-white" onclick="Camera.retakePhoto()" id="btn-retake">
+                  🔄 Foto Ulang
+                </button>
+                <button class="btn btn-white" onclick="Camera.acceptPhoto()" id="btn-lanjut-foto">
+                  ✓ Lanjut
+                </button>
+              </div>
+            </div>
+
+            <!-- Camera corners deco -->
+            <div class="camera-overlay-deco" aria-hidden="true">
+              <div class="corner corner-tl"></div>
+              <div class="corner corner-tr"></div>
+              <div class="corner corner-bl"></div>
+              <div class="corner corner-br"></div>
+            </div>
+          </div>
+
+          <!-- Manual shutter -->
+          <div class="shutter-wrap" id="shutter-wrap">
+            <button id="btn-shutter" class="btn-shutter" onclick="Camera.capturePhoto()" aria-label="Ambil foto">
+              <div class="shutter-outer">
+                <div class="shutter-inner"></div>
+              </div>
+            </button>
+            <p class="shutter-hint">Tekan untuk foto</p>
+          </div>
+        </div>
+
+        <!-- Preview gallery -->
+        <div class="foto-preview-panel" id="foto-preview-panel">
+          <div class="preview-panel-header">
+            <h3 class="preview-title">📷 Hasil Foto</h3>
+          </div>
+          <div class="preview-grid" id="preview-grid">
+            <!-- Photo thumbnails inserted here -->
+          </div>
+          <div class="preview-empty" id="preview-empty">
+            <span>🖼️</span>
+            <p>Foto akan muncul di sini</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================================================ -->
+    <!-- PAGE 5: EDIT FOTO                                            -->
+    <!-- ============================================================ -->
+    <section id="page-edit" class="page page-edit" aria-label="Edit Foto">
+
+      <div class="page-header page-header-edit">
+        <button class="btn-back" onclick="App.go('foto')" aria-label="Kembali">
+          <span>←</span>
+        </button>
+        <div class="page-header-text">
+          <h2 class="page-title">Edit Foto</h2>
+          <p class="page-subtitle">Tambahkan frame & stiker 🎨</p>
+        </div>
+        <button class="btn btn-primary btn-sm" id="btn-selesai-edit" onclick="Editor.finishEdit()">
+          Selesai ✓
+        </button>
+      </div>
+
+      <div class="edit-layout">
+
+        <!-- Left sidebar: Photo selector -->
+        <div class="edit-sidebar edit-sidebar-photos">
+          <h4 class="sidebar-title">📷 Foto Kamu</h4>
+          <div class="edit-photo-list" id="edit-photo-list">
+            <!-- thumbnails -->
+          </div>
+
+          <div class="sidebar-divider"></div>
+
+          <h4 class="sidebar-title">🖼️ Layout</h4>
+          <div class="layout-options" id="layout-options">
+            <button class="layout-btn active" data-layout="1" onclick="Editor.setLayout(1)" title="1 foto">
+              <div class="layout-preview layout-1"></div>
+            </button>
+            <button class="layout-btn" data-layout="2" onclick="Editor.setLayout(2)" title="2 foto">
+              <div class="layout-preview layout-2"><div></div><div></div></div>
+            </button>
+            <button class="layout-btn" data-layout="3" onclick="Editor.setLayout(3)" title="3 foto">
+              <div class="layout-preview layout-3"><div></div><div></div><div></div></div>
+            </button>
+          </div>
+        </div>
+
+        <!-- Center: Canvas editor -->
+        <div class="edit-canvas-wrap">
+          <div class="edit-canvas-container" id="edit-canvas-container">
+            <canvas id="edit-canvas" class="edit-canvas" aria-label="Area edit foto"></canvas>
+
+            <!-- Sticker layer (HTML draggable stickers on top of canvas) -->
+            <div id="sticker-layer" class="sticker-layer"></div>
+          </div>
+
+          <div class="edit-canvas-actions">
+            <button class="btn btn-outline-sm" onclick="Editor.undoLastSticker()" title="Hapus stiker terakhir">
+              ↩ Undo Stiker
+            </button>
+            <button class="btn btn-outline-sm" onclick="Editor.clearStickers()" title="Hapus semua stiker">
+              🗑️ Hapus Stiker
+            </button>
+          </div>
+        </div>
+
+        <!-- Right sidebar: Frames & stickers -->
+        <div class="edit-sidebar edit-sidebar-tools">
+          <!-- Tab navigation -->
+          <div class="tool-tabs">
+            <button class="tool-tab active" id="tab-frames" onclick="Editor.switchTab('frames')">🖼️ Frame</button>
+            <button class="tool-tab" id="tab-stickers" onclick="Editor.switchTab('stickers')">✨ Stiker</button>
+          </div>
+
+          <!-- Frames panel -->
+          <div class="tool-panel" id="panel-frames">
+            <div class="frames-grid" id="frames-grid">
+              <!-- Frames inserted by JS -->
+            </div>
+          </div>
+
+          <!-- Stickers panel -->
+          <div class="tool-panel hidden" id="panel-stickers">
+            <div class="sticker-categories" id="sticker-categories">
+              <button class="sticker-cat-btn active" onclick="Editor.filterStickers('all')">Semua</button>
+              <button class="sticker-cat-btn" onclick="Editor.filterStickers('kawaii')">Kawaii</button>
+              <button class="sticker-cat-btn" onclick="Editor.filterStickers('nature')">Alam</button>
+              <button class="sticker-cat-btn" onclick="Editor.filterStickers('text')">Teks</button>
+            </div>
+            <div class="stickers-grid" id="stickers-grid">
+              <!-- Stickers inserted by JS -->
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- ============================================================ -->
+    <!-- PAGE 6: REVIEW HASIL                                         -->
+    <!-- ============================================================ -->
+    <section id="page-review" class="page page-review" aria-label="Review Hasil">
+
+      <div class="page-header">
+        <button class="btn-back" onclick="App.go('edit')" aria-label="Kembali Edit">
+          <span>←</span>
+        </button>
+        <div class="page-header-text">
+          <h2 class="page-title">Review Hasil 🌟</h2>
+          <p class="page-subtitle" id="review-subtitle">Pilih foto favoritmu</p>
+        </div>
+        <button class="btn btn-primary btn-sm" id="btn-ke-download" onclick="Review.confirmDownload()">
+          Download ⬇️
+        </button>
+      </div>
+
+      <!-- Selection info -->
+      <div class="review-selection-info" id="review-selection-info">
+        <span id="review-select-count">0</span> / <span id="review-select-max">3</span> foto dipilih
+        <span class="review-hint" id="review-hint">(Klik foto untuk pilih)</span>
+      </div>
+
+      <!-- Photo grid -->
+      <div class="review-grid" id="review-grid">
+        <!-- Review cards inserted by JS -->
+      </div>
+
+    </section>
+
+    <!-- ============================================================ -->
+    <!-- PAGE 7: DOWNLOAD & RESET                                     -->
+    <!-- ============================================================ -->
+    <section id="page-download" class="page page-download" aria-label="Download Selesai">
+
+      <!-- Confetti canvas -->
+      <canvas id="confetti-canvas" class="confetti-canvas" aria-hidden="true"></canvas>
+
+      <div class="download-content">
+        <div class="download-success-icon" aria-hidden="true">
+          <div class="success-ring success-ring-1"></div>
+          <div class="success-ring success-ring-2"></div>
+          <span class="success-emoji">🎉</span>
+        </div>
+
+        <h2 class="download-title">Sesi Selesai!</h2>
+        <p class="download-subtitle">Foto kamu sudah berhasil didownload 💖</p>
+
+        <div class="download-summary" id="download-summary">
+          <!-- Summary info -->
+        </div>
+
+        <div class="download-actions">
+          <button class="btn btn-primary btn-lg" id="btn-download-all" onclick="Review.downloadAll()">
+            ⬇️ Download Semua Foto
+          </button>
+          <button class="btn btn-outline btn-lg" id="btn-sesi-baru" onclick="Session.resetSession()">
+            🔄 Sesi Baru
+          </button>
+        </div>
+
+        <div class="countdown-reset" id="countdown-reset">
+          <p>Kembali ke home dalam <strong id="reset-countdown">10</strong> detik...</p>
+          <div class="reset-progress-bar">
+            <div class="reset-progress-fill" id="reset-progress-fill"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </div><!-- /.app-wrapper -->
+
+  <!-- Hidden canvas for photo processing -->
+  <canvas id="capture-canvas" style="display:none;" aria-hidden="true"></canvas>
+
+  <!-- Scripts -->
+  <script src="js/session.js"></script>
+  <script src="js/ui.js"></script>
+  <script src="js/camera.js"></script>
+  <script src="js/editor.js"></script>
+  <script src="js/app.js"></script>
+
+</body>
+</html>
